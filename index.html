@@ -1,0 +1,424 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#fbf6eb">
+<meta name="referrer" content="no-referrer">
+<title>愛在心底口難開 · 寫給媽媽</title>
+<style>
+:root{color-scheme:light;--ink:#412f2c;--muted:#745e54;--rose:#a73745;--line:#decebc;--page:#fbf6eb;--hand:"LXGW WenKai TC","Kaiti TC","DFKai-SB","KaiTi","Noto Serif TC",serif;--sans:system-ui,"Microsoft JhengHei",sans-serif}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);font:16px/1.6 var(--sans);background-color:var(--page);background-image:radial-gradient(#af967933 .7px,transparent .9px);background-size:7px 7px}
+button,input,textarea,select{font:inherit}button{color:inherit;cursor:pointer}button:disabled{cursor:default;opacity:.55}button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #365e78;outline-offset:3px}[hidden]{display:none!important}
+.bar{height:64px;max-width:1060px;margin:auto;display:flex;justify-content:space-between;align-items:center;padding:0 28px;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;font:700 19px var(--hand);letter-spacing:.09em}.logo{background:var(--rose);color:#fff4df;width:34px;height:34px;display:grid;place-items:center;border-radius:11px;transform:rotate(-6deg);font:22px/1 Georgia}
+.state{display:flex;align-items:center;gap:7px;color:var(--muted);font-size:13px}.dot{width:8px;height:8px;border-radius:50%;background:#b18342}.online .dot{background:#547153}
+main{max-width:1060px;margin:auto;padding:0 28px 52px}.hero{text-align:center;padding:32px 0 4px}h1,h2,h3,p{margin:0}h1{font:700 clamp(36px,6vw,64px)/1.25 var(--hand);letter-spacing:.05em}h1 span{color:var(--rose)}.hero p{font:19px/1.7 var(--hand);color:var(--muted);margin-top:7px}
+.scene{position:relative;max-width:900px;margin:0 auto;isolation:isolate}.heart{width:min(100%,520px);aspect-ratio:480/315;margin:0 auto;position:relative}.felt,.motif,.pin{position:absolute}.felt{inset:0;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 7px 4px #86594630)}
+.motif{width:clamp(55px,9vw,96px);height:auto;z-index:-1;color:#745142;animation:sway 6s ease-in-out infinite alternate;pointer-events:none}.sun{left:13%;top:1%}.bear{right:11%;top:9%;animation-delay:-3s}.cup{left:6%;bottom:8%;animation-delay:-1s}.bed{right:6%;bottom:8%;animation-delay:-2s}
+@keyframes sway{to{transform:translateY(-4px) rotate(2deg)}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;scroll-behavior:auto!important}}
+.pin{transform:translate(-50%,-50%) rotate(var(--r));border:0;background:transparent;padding:0;aspect-ratio:1.55;display:grid;place-items:center;filter:drop-shadow(1px 4px 2px #803e383d);transition:filter .15s}.pin:hover{z-index:1;filter:drop-shadow(1px 6px 3px #73333465)}
+.env{--paper:#fff3d8;--flap:#fff8e8;--seam:#d7bda1;background:var(--paper);border:1px solid var(--seam);border-radius:3px;position:absolute;inset:0;overflow:hidden}.pink{--paper:#fbd9d4;--flap:#ffe8e2;--seam:#d3a5a1}.sky{--paper:#dbe9ec;--flap:#eaf3f1;--seam:#9fbcc0}.yellow{--paper:#f4dfa4;--flap:#ffedbd;--seam:#cdad76}.polaroid{--paper:#f5eee1;--flap:#fffdf5;--seam:#c7bdac}
+.env:before,.env:after{content:"";position:absolute;inset:0 0 28%;background:var(--seam);clip-path:polygon(0 0,100% 0,50% 80%)}.env:after{background:var(--flap);transform:translateY(-1.5px)}
+.seal{position:absolute;top:36%;color:var(--rose);z-index:1;line-height:1;font-size:clamp(11px,2vw,16px)}.stampdate{position:absolute;bottom:6%;font:600 clamp(11px,1.5vw,14px)/1.2 Georgia,serif;color:#604b44;letter-spacing:.08em}.photo-mark{font:11px var(--sans);margin-left:2px}
+.empty{position:absolute;top:43%;left:15%;right:15%;text-align:center;color:#582a30;font:20px var(--hand)}
+.actions,.dialog-actions,.reader-nav{display:flex;align-items:center;justify-content:center;gap:9px;flex-wrap:wrap}.actions{margin:12px auto 10px}.btn{border-radius:10px;border:1px solid #bda99a;background:#fffaf0;padding:8px 16px;min-height:44px;font-weight:600}.btn.primary{background:var(--rose);border-color:var(--rose);color:white;box-shadow:0 3px 0 #7c2e37}.btn.primary:active{transform:translateY(1px);box-shadow:0 2px 0 #7c2e37}.btn.subtle{background:transparent;border-color:transparent;color:var(--muted)}.btn.danger{color:#932832}.notice{min-height:22px;color:var(--muted);text-align:center;font-size:14px}.archive{max-width:740px;margin:24px auto 0;border-top:1px solid var(--line);padding:20px 0}.archive-head,.row,.dialog-head,.fieldrow,.split{display:flex;justify-content:space-between;align-items:center;gap:12px}.archive h2{font:700 23px var(--hand)}.count,small,.help{color:var(--muted);font-size:14px}.rows{display:grid;gap:0;margin-top:10px}.row{width:100%;background:transparent;text-align:left;border:0;border-bottom:1px dashed var(--line);padding:12px 2px}.row:hover{background:#fff9f0}.row time{font:14px Georgia,serif;color:var(--muted);white-space:nowrap}.excerpt{min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;flex:1}.row .arrow{color:var(--rose)}
+.pages{display:flex;justify-content:center;align-items:center;gap:10px;margin-top:4px;font-size:14px}.pages button{padding:4px 12px;min-height:44px}.private{display:block;margin:16px auto 0;font-size:13px}
+dialog{padding:0;background:#fffbf2;color:var(--ink);border:1px solid #cbb7a4;border-radius:16px;width:min(490px,calc(100% - 24px));max-height:88dvh;overflow:auto;box-shadow:0 16px 65px #3c251f40}dialog::backdrop{background:#392a276b}.inner{padding:22px}.dialog-head{margin-bottom:16px}.dialog-head h2{font:700 25px var(--hand)}.close{display:grid;place-items:center;border:0;background:transparent;font:27px/1 var(--sans);width:44px;height:44px}.field{display:grid;gap:5px;margin:12px 0;font-size:15px;font-weight:600}.fieldrow{align-items:flex-start}.fieldrow>*{flex:1;min-width:0}input,select,textarea{width:100%;color:var(--ink);background:#fffdf8;border:1px solid #c9b7a6;border-radius:8px;padding:8px 10px;min-height:44px}textarea{resize:vertical;min-height:134px;font:19px/1.65 var(--hand)}input[type=file]{font-size:14px}.thumb{max-height:100px;max-width:160px;border-radius:5px}.dialog-actions{justify-content:flex-end;margin-top:16px}.help{min-height:20px}.letter{border:1px solid var(--seam,#d7bda1);background:var(--paper,#fff9e8);padding:18px 20px;margin-bottom:10px;box-shadow:0 2px 4px #765c4f12;overflow-wrap:anywhere}.letter.yellow{background:repeating-linear-gradient(transparent 0 31px,#b3834729 31px 32px),#fff1c7}.letter.polaroid{border:8px solid white;border-bottom-width:20px}.letter time{color:var(--muted);font:15px Georgia,serif}.letter p{font:21px/1.8 var(--hand);white-space:pre-wrap;margin:14px 0}.letter.big p{font-size:27px}.letter img{max-width:100%;max-height:340px;display:block;margin:auto;object-fit:contain}.reader-nav{justify-content:space-between}.reader-nav .btn{font-size:14px;padding:7px 10px}.linkbox{font-family:monospace}
+@media(max-width:650px){main{padding:0 16px 30px}.bar{padding:0 16px;height:53px}.hero{padding-top:24px}.scene{margin:5px auto}.motif{width:44px}.sun{left:0;top:0}.bear{right:0;top:0}.cup{left:0;bottom:0}.bed{right:0;bottom:0}.heart{width:min(100%,450px)}.actions{gap:5px}.actions .btn{font-size:14px;padding:7px 10px}.archive{margin-top:18px}.row{gap:9px}.inner{padding:16px}.notice{font-size:13px}}
+.rows{grid-template-columns:minmax(0,1fr)}.row{min-width:0}
+</style></head>
+<body>
+<header class="bar"><div class="brand"><span class="logo" aria-hidden="true">✉</span>寫給媽媽</div><div class="state" id="state" role="status"><span class="dot"></span><span id="stateText">開啟中</span></div></header>
+<main>
+<header class="hero"><h1>愛在心底<span>口難開</span></h1><p id="tagline">有些話，想寫給妳。</p></header>
+<section class="scene" aria-label="愛心留言板">
+<svg class="motif sun" viewBox="0 0 86 80" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M43 4v7m0 54v9M7 39h8m53 0h10M16 13l6 6m40 39 6 6M14 62l6-6m43-36 5-5"/><path fill="#f4cf77" d="M66 39c0 14-10 25-25 24-14 0-23-10-23-24 0-13 9-24 24-24 13 0 24 10 24 24Z"/><path d="M31 36q2-4 5 0m12 0q3-4 5 0m-15 8q5 5 10-1"/><path stroke="#d6866b" d="m27 42 4 1m23-1 4-1"/></svg>
+<svg class="motif bear" viewBox="0 0 92 84" fill="#dbb088" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><circle cx="20" cy="22" r="12"/><circle cx="70" cy="21" r="12"/><path d="M12 46c0-20 14-32 33-32s35 12 35 33S66 72 45 73 12 64 12 46Z"/><ellipse cx="45" cy="54" rx="13" ry="10" fill="#f7ddbd"/><g fill="#654b42" stroke="none"><circle cx="33" cy="41" r="2.4"/><circle cx="57" cy="41" r="2.4"/><path d="M40 51q5-4 10 0l-5 5Z"/></g><path fill="none" d="M45 55v3m-6-1q3 4 6 0 4 4 7 0"/></svg>
+<svg class="motif cup" viewBox="0 0 105 78" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path fill="#cae0d9" d="M61 38h29q1 25-14 25T61 38Z"/><path d="M91 41q14-5 7 8l-8 4m-32 12q20 5 37-1M69 30q-6-5 0-10m9 10q5-5 1-12"/><path fill="#f7d1bb" d="m6 43 40-12 8 26-41 9Z"/><path fill="#fff3dd" d="m6 43 22-21 18 9Z"/><path stroke="#c26d68" d="m11 52 37-10"/><path fill="#d86a65" d="M24 22q-7-12 2-14 10-3 8 6-1 7-10 8Z"/><path stroke="#698764" d="m26 9 2-5m0 5 5-3"/></svg>
+<svg class="motif bed" viewBox="0 0 105 77" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path fill="#e0b99c" d="M10 23h5v38h-5zm79 16h5v27h-5z"/><path fill="#fff0db" d="m15 31 70 8 5 15-75-9Z"/><path fill="#d7b2a6" d="m45 33 43 6 2 15-45-5Z"/><path fill="#dfbb94" d="m14 45 76 9v7l-76-10Z"/><path fill="#fff9e8" d="m19 28 18 2 3 7-20-2Z"/><path stroke="#ac8274" d="m51 36-2 11m11-10-2 11m11-10-2 12"/><path stroke="#b98b46" d="m78 8 1 5 5 1-5 2-1 5-2-5-4-2 4-1Z"/></svg>
+<div class="heart" id="heartBoard">
+<svg class="felt" viewBox="0 0 480 315" aria-hidden="true"><defs>
+<path id="shape" d="M240 301C211 281 43 210 33 121 23 30 144-19 220 51q15 14 20 22 7-12 22-25C341-17 454 32 447 121c-6 82-164 155-207 180Z"/>
+<linearGradient id="cloth" x2=".85" y2="1" gradientUnits="objectBoundingBox"><stop stop-color="#f3a397"/><stop offset=".5" stop-color="#e5807b"/><stop offset="1" stop-color="#ca6066"/></linearGradient>
+<pattern id="threads" width="4" height="4" patternUnits="userSpaceOnUse"><path d="M0 1h4M1 0v4" stroke="#fff4df" opacity=".16" stroke-width=".7"/></pattern>
+</defs><use href="#shape" fill="#ac5154" transform="translate(0 5)"/><use href="#shape" fill="url(#cloth)" stroke="#c16b67" stroke-width="2"/><use href="#shape" fill="url(#threads)"/><use href="#shape" transform="translate(8.4 5.5) scale(.965)" fill="none" stroke="#ffe2c9" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="4 6"/></svg>
+<div id="pins"></div><p class="empty" id="empty" hidden></p></div></section>
+<div class="pages" id="pages" hidden><button class="btn subtle" id="pagePrev">上一頁</button><span id="pageNum"></span><button class="btn subtle" id="pageNext">下一頁</button></div>
+<div class="actions" id="writerTools" hidden><button class="btn primary" id="new">＋ 寫一張卡片</button><button class="btn" id="preview">媽媽視角</button><button class="btn" id="boardShare">分享愛心牆</button></div>
+<div class="actions" id="previewTools" hidden><button class="btn" id="endPreview">回到寫信</button></div><p class="notice" id="notice" role="status"></p>
+<section class="archive"><div class="archive-head"><h2>信件簿</h2><span class="count" id="count"></span></div><div class="rows" id="rows"></div></section>
+<button class="btn subtle private" id="writerLink" hidden>保存我的寫信連結</button>
+</main>
+<dialog id="compose"><form class="inner" id="form"><div class="dialog-head"><h2 id="composeTitle">寫一張卡片</h2><button class="close" type="button" data-close aria-label="關閉">×</button></div>
+<div class="fieldrow"><label class="field">日期<input type="date" id="date" required></label><label class="field">信紙<select id="style"><option value="white">純白信箋</option><option value="polaroid">拍立得</option><option value="pink">甜美粉框</option><option value="yellow">暖黃橫線</option><option value="sky">晴空便條</option></select></label></div>
+<label class="field">想對媽媽說的話<textarea id="message" required maxlength="4000" placeholder="媽媽，今天想跟妳說……"></textarea></label>
+<label class="field">附一張照片（選填）<input type="file" id="file" accept="image/*"></label><div class="split" id="photoTools" hidden><img class="thumb" id="thumb" alt="照片預覽"><button class="btn subtle" type="button" id="removePhoto">移除照片</button></div>
+<p class="help" id="draftStatus" role="status"></p><div class="dialog-actions"><button type="button" class="btn" data-close>收起</button><button type="submit" class="btn primary" id="save">存好卡片</button></div></form></dialog>
+<dialog id="reader"><div class="inner"><div class="dialog-head"><h2>給媽媽的信</h2><button class="close" data-close aria-label="關閉">×</button></div><article class="letter" id="letter"><time id="readDate"></time><p id="readText"></p><img id="readPhoto" alt="信裡附的照片" hidden></article>
+<div class="reader-nav"><button class="btn subtle" id="prev">‹ 上一封</button><button class="btn" id="larger">放大字</button><button class="btn subtle" id="next">下一封 ›</button></div>
+<div class="dialog-actions" id="manage" hidden><button class="btn subtle danger" id="del">刪除</button><button class="btn" id="edit">編輯</button><button class="btn primary" id="share">分享這張給媽媽</button></div><p class="help" id="readStatus" role="status"></p></div></dialog>
+<dialog id="linkDialog"><div class="inner"><div class="dialog-head"><h2 id="linkTitle"></h2><button class="close" data-close aria-label="關閉">×</button></div><p id="linkHint"></p><label class="field">連結<input class="linkbox" id="linkValue" readonly></label><button class="btn primary" id="copy">複製連結</button><p class="help" id="copyStatus" role="status"></p></div></dialog>
+<dialog id="confirmDelete"><div class="inner"><h2>刪除這張卡片？</h2><p>刪除後，這封信就會從愛心牆移除。</p><div class="dialog-actions"><button class="btn" data-close>保留</button><button class="btn danger" id="doDelete">刪除卡片</button></div><p class="help" id="deleteStatus" role="status"></p></div></dialog>
+<script>
+'use strict';
+const firebaseConfig = {
+  apiKey:'AIzaSyCyB6YWBMTbkt62lXVL-GfM9VwZP-YFUI4',
+  authDomain:'letters-for-mom.firebaseapp.com',
+  projectId:'letters-for-mom',
+  appId:'1:140490093276:web:97a6510cb991f5d727ba19'
+};
+const $ = id => document.getElementById(id);
+const LOCAL = 'love_board_cards_v2';
+const cloud = Boolean(firebaseConfig.apiKey) && location.protocol !== 'file:';
+const query = new URLSearchParams(location.search);
+const fragment = new URLSearchParams(location.hash.slice(1));
+const keyPattern = /^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/;
+const viewer = query.get('mode') === 'view' || (fragment.has('board') && !fragment.has('write'));
+const styles = ['white','polaroid','pink','yellow','sky'];
+const demo = [
+  {id:'sample-1',date:'2026-05-10',text:'媽媽，今天換我煮飯。妳挑一首喜歡的歌，坐著陪我就好。',style:'white'},
+  {id:'sample-2',date:'2026-05-03',text:'下午路過那家麵包店，想起妳總把最軟的那一塊留給我。',style:'pink'},
+  {id:'sample-3',date:'2026-04-26',text:'到家了。想到妳每次等的，其實就是這三個字。',style:'sky'}
+].map(card => ({...card,photo:'',revision:1}));
+function readJSON(key, fallback) {
+  const raw = localStorage.getItem(key);
+  return raw === null ? fallback : JSON.parse(raw);
+}
+function pref(key, fallback) { try { return readJSON(key,fallback); } catch { return fallback; } }
+function remember(key,value) { localStorage.setItem(key,JSON.stringify(value)); }
+const accessKey = 'love.writer.' + (firebaseConfig.projectId || 'local') + '.' + location.pathname;
+let board = fragment.get('board') || '', writerKey = fragment.get('write') || '';
+let cards = [], selected = '', editId = '', editRevision = 0, photo = '', page = 0;
+let ready = false, preview = false, syncing = false, saving = false, processing = 0, cloudBoard = false;
+let readingLarge = pref('love.large',false), pendingCard = fragment.get('card') || '';
+let pendingRevision = 0;
+let api, db, uid, unsubscribe, waitingNewBoard = false;
+const localTrial = !cloud && !fragment.has('board');
+function make(tag,cls,value) {
+  const node = document.createElement(tag);
+  if (cls) node.className = cls;
+  if (value !== undefined) node.textContent = value;
+  return node;
+}
+function status(title,note='') {
+  $('stateText').textContent = title;
+  $('state').classList.toggle('online',cloud && ready && !syncing);
+  $('notice').textContent = note;
+}
+function today() {
+  const date = new Date();
+  return [date.getFullYear(),String(date.getMonth()+1).padStart(2,'0'),String(date.getDate()).padStart(2,'0')].join('-');
+}
+function sorted(data) { return data.slice().sort((a,b)=>b.date.localeCompare(a.date)||a.id.localeCompare(b.id)); }
+function activeCard() { return cards.find(c=>c.id===selected); }
+function writable() { return ready && !viewer && !preview; }
+function canShare() { return cloud && cloudBoard && ready && !syncing && !waitingNewBoard && navigator.onLine; }
+function showDialog(id) { const el=$(id); if (!el.open) el.showModal(); }
+for (const button of document.querySelectorAll('[data-close]')) {
+  button.onclick=()=>button.closest('dialog').close();
+}
+function loadLocal() {
+  const data = readJSON(LOCAL,demo);
+  if (!Array.isArray(data)) throw new Error('local');
+  return sorted(data.map(c=>{
+    if (!c || !c.id || typeof c.date!=='string' || typeof c.text!=='string') throw new Error('local');
+    return {...c,id:String(c.id),revision:c.revision||1,photo:c.photo||'',style:styles.includes(c.style)?c.style:'white'};
+  }));
+}
+// Each row fits inside the stitched outline. Pages keep envelopes tappable on small phones.
+const layouts = [
+  [],[[50,49]],[[34,38],[66,45]],[[31,34],[68,36],[50,63]],
+  [[29,32],[70,30],[39,55],[60,62]],
+  [[29,29],[70,28],[31,51],[69,50],[50,68]],
+  [[27,29],[72,28],[29,50],[50,43],[71,49],[50,68]]
+];
+function render(){
+  const locked=viewer||preview, maxPage=Math.max(0,Math.ceil(cards.length/6)-1);
+  page=Math.min(maxPage,Math.max(0,page));
+  $('writerTools').hidden=locked||!ready;
+  $('previewTools').hidden=!preview||viewer;
+  $('writerLink').hidden=!writable()||!cloudBoard||!writerKey;
+  $('boardShare').disabled=!canShare();
+  $('tagline').textContent=locked?'媽媽我愛你，辛苦了 ♥':'有些話，想寫給妳。';
+  $('count').textContent=cards.length+' 封信';
+  $('empty').hidden=cards.length>0;
+  $('empty').textContent=ready?(locked?'等待第一封信':'寫下第一封信吧'):'';
+  const shown=cards.slice(page*6,page*6+6),positions=layouts[shown.length];
+  $('pins').replaceChildren();
+  shown.forEach((card,i)=>{
+    const pin=make('button','pin');
+    pin.type='button'; pin.setAttribute('aria-label','讀 '+card.date+' 的信');
+    pin.style.left=positions[i][0]+'%'; pin.style.top=positions[i][1]+'%';
+    pin.style.width=(shown.length<4?22:18.3)+'%';
+    pin.style.setProperty('--r',[-5,5,-3,3,-4,4][i]+'deg');
+    const date=make('span','stampdate',card.date.slice(5).replace('-','.'));
+    if(card.photo) date.append(make('span','photo-mark','▣'));
+    pin.append(make('span','env '+card.style),make('span','seal','♥'),date);
+    pin.onclick=()=>openCard(card.id); $('pins').append(pin);
+  });
+  $('pages').hidden=maxPage===0;
+  $('pagePrev').disabled=page===0; $('pageNext').disabled=page===maxPage;
+  $('pageNum').textContent=(page+1)+' / '+(maxPage+1);
+  $('rows').replaceChildren();
+  for(const c of cards){
+    const row=make('button','row'),date=make('time','',c.date.replaceAll('-','.'));
+    date.dateTime=c.date; row.append(date,make('span','excerpt',c.text),make('span','arrow','›'));
+    row.onclick=()=>openCard(c.id); $('rows').append(row);
+  }
+  if($('reader').open){
+    if(activeCard()) renderReader(); else if(!syncing) $('reader').close();
+  }
+  if(pendingCard && ready && (!cloud || !syncing)){
+    const target=cards.find(c=>c.id===pendingCard);
+    if(target && target.revision>=pendingRevision){
+      openCard(target.id);
+    }else if(!target && !pendingRevision){
+      pendingCard='';
+      $('notice').textContent='這封信已移除，可以看看愛心牆上的其他信。';
+    }
+  }
+}
+function renderReader(){
+  const c=activeCard(); if(!c)return;
+  $('readDate').textContent=c.date.replaceAll('-',' . '); $('readDate').dateTime=c.date;
+  $('readText').textContent=c.text;
+  $('letter').className='letter '+c.style+(readingLarge?' big':'');
+  $('larger').textContent=readingLarge?'一般字級':'放大字';
+  $('larger').setAttribute('aria-pressed',String(readingLarge));
+  $('readPhoto').hidden=!c.photo;
+  if(c.photo)$('readPhoto').src=c.photo; else $('readPhoto').removeAttribute('src');
+  const i=cards.indexOf(c);
+  $('prev').disabled=i===0; $('next').disabled=i===cards.length-1;
+  $('manage').hidden=!writable(); $('share').disabled=!canShare();
+  $('readStatus').textContent=writable()&&!canShare()?(cloud?'等待雲端確認後即可分享。':'這封信只存在這台裝置。'):'';
+}
+function openCard(id){ pendingCard='';pendingRevision=0;selected=id;renderReader();showDialog('reader'); }
+$('prev').onclick=()=>openCard(cards[cards.indexOf(activeCard())-1].id);
+$('next').onclick=()=>openCard(cards[cards.indexOf(activeCard())+1].id);
+$('pagePrev').onclick=()=>{page--;render();}; $('pageNext').onclick=()=>{page++;render();};
+$('larger').onclick=()=>{readingLarge=!readingLarge;try{remember('love.large',readingLarge);}catch{}renderReader();};
+$('preview').onclick=()=>{preview=true;render();}; $('endPreview').onclick=()=>{preview=false;render();};
+function draftKey(){return 'love.draft.'+(board||'local')+'.'+(editId||'new');}
+function updatePhoto(){
+  $('photoTools').hidden=!photo;
+  if(photo)$('thumb').src=photo; else $('thumb').removeAttribute('src');
+}
+function saveDraft(){
+  if(!$('compose').open || saving)return;
+  try{
+    remember(draftKey(),{date:$('date').value,text:$('message').value,style:$('style').value,photo,revision:editRevision});
+    $('draftStatus').textContent='草稿已存在這台裝置。';
+  }catch{$('draftStatus').textContent='裝置空間不足，這份草稿尚未儲存。';}
+}
+function compose(c){
+  if(!writable())return;
+  if($('reader').open)$('reader').close();
+  editId=c?.id||''; editRevision=c?.revision||0;
+  const saved=pref(draftKey(),null);
+  const draft=saved && saved.revision===editRevision?saved:null;
+  const initial=draft||c||{};
+  $('composeTitle').textContent=c?'編輯卡片':'寫一張卡片';
+  $('date').value=initial.date||today(); $('style').value=initial.style||pref('love.paper','white');
+  $('message').value=initial.text||''; photo=initial.photo||''; $('file').value='';
+  processing++; $('save').disabled=false; $('draftStatus').textContent=draft?'已接著上次的草稿。':'';
+  updatePhoto();showDialog('compose');$('message').focus();
+}
+$('new').onclick=()=>compose();$('edit').onclick=()=>compose(activeCard());
+for(const id of ['date','style','message'])$(id).addEventListener('input',saveDraft);
+$('compose').addEventListener('cancel',e=>{if(saving)e.preventDefault();});
+$('compose').addEventListener('close',()=>{processing++;});
+$('removePhoto').onclick=()=>{processing++;photo='';$('file').value='';$('save').disabled=false;updatePhoto();saveDraft();};
+function compress(file){
+  return new Promise((resolve,reject)=>{
+    const img=new Image(),url=URL.createObjectURL(file);
+    img.onload=()=>{
+      URL.revokeObjectURL(url);
+      try{
+        const canvas=document.createElement('canvas');
+        let ratio=Math.min(1,1440/Math.max(img.width,img.height));
+        for(let i=0;i<6;i++){
+          canvas.width=Math.max(1,Math.round(img.width*ratio));canvas.height=Math.max(1,Math.round(img.height*ratio));
+          const ctx=canvas.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,canvas.width,canvas.height);
+          ctx.drawImage(img,0,0,canvas.width,canvas.height);
+          const data=canvas.toDataURL('image/jpeg',.78);
+          if(data.startsWith('data:image/jpeg;base64,')&&data.length<=600000){resolve(data);return;}
+          ratio*=.72;
+        }
+        reject(new Error('photo'));
+      }catch(e){reject(e);}
+    };
+    img.onerror=()=>{URL.revokeObjectURL(url);reject(new Error('photo'));};img.src=url;
+  });
+}
+$('file').onchange=async()=>{
+  const file=$('file').files[0];if(!file)return;
+  const job=++processing;$('save').disabled=true;$('draftStatus').textContent='正在縮小照片…';
+  try{const next=await compress(file);if(job!==processing)return;photo=next;updatePhoto();saveDraft();}
+  catch{if(job===processing)$('draftStatus').textContent='讀取照片失敗，請改選 JPG 或 PNG。';}
+  finally{if(job===processing)$('save').disabled=false;}
+};
+function readLink(card=''){
+  const url=new URL(location.href);url.search='?mode=view';
+  const hash=new URLSearchParams({board});if(card)hash.set('card',card);
+  url.hash=hash.toString();return url.href;
+}
+function linkBox(title,hint,url){
+  $('linkTitle').textContent=title;$('linkHint').textContent=hint;
+  $('linkValue').value=url;$('copyStatus').textContent='';showDialog('linkDialog');
+}
+async function share(card=''){
+  if(!writable()||!canShare())return;
+  const url=readLink(card),title=card?'給媽媽的一封信':'寫給媽媽的愛心牆';
+  if(navigator.share){
+    try{await navigator.share({title,url});return;}catch(e){if(e.name==='AbortError')return;}
+  }
+  linkBox(title,'複製後，貼到媽媽的 LINE 聊天室。',url);
+}
+$('boardShare').onclick=()=>share();$('share').onclick=()=>share(selected);
+$('writerLink').onclick=()=>{
+  if(!writable()||!cloudBoard)return;
+  const url=new URL(location.href);url.search='';url.hash=new URLSearchParams({board,write:writerKey}).toString();
+  linkBox('我的寫信連結','請自己保存。持有這個連結的人可以新增、編輯及刪除卡片。',url.href);
+};
+$('copy').onclick=async()=>{
+  try{await navigator.clipboard.writeText($('linkValue').value);$('copyStatus').textContent='已複製連結。';}
+  catch{$('linkValue').select();$('copyStatus').textContent='已選取連結，請使用裝置的「複製」。';}
+};
+$('linkDialog').addEventListener('close',()=>{$('linkValue').value='';});
+function conflict(){return new Error('這封信已在別處變更，請重新開啟後再修改。');}
+function cardCollection(){return api.collection(db,'boards',board,'love_cards');}
+async function mutate(id,expected,data){
+  if(!writable())throw Error('這個連結僅供閱讀。');
+  if(!cloud){
+    const update=()=>{
+      const all=loadLocal(),old=all.find(c=>c.id===id);
+      if((old?.revision||0)!==expected)throw conflict();
+      const next=all.filter(c=>c.id!==id);if(data)next.push({...data,id});
+      remember(LOCAL,next);cards=sorted(next);render();
+    };
+    if(navigator.locks)await navigator.locks.request(LOCAL,update);else update();
+    return;
+  }
+  if(!navigator.onLine)throw Error('目前離線，請連上網路後再試。');
+  if(waitingNewBoard){
+    await api.setDoc(api.doc(db,'boards',board),{owner:uid,writerKey});
+    waitingNewBoard=false;cloudBoard=true;
+    try{remember(accessKey,{board,writerKey,pending:false});}catch{}
+    watchBoard();
+  }
+  const ref=api.doc(cardCollection(),id);
+  await api.runTransaction(db,async tx=>{
+    const snap=await tx.get(ref);
+    if((snap.data()?.revision||0)!==expected)throw conflict();
+    if(data)tx.set(ref,data);else tx.delete(ref);
+  });
+}
+function errorText(e){
+  if(e.message?.startsWith('這封信')||e.message?.startsWith('目前離線'))return e.message;
+  if(e.name==='QuotaExceededError')return '這台裝置空間不足，請縮小或移除照片後重試。';
+  if(e.code==='permission-denied')return '沒有這個操作的權限，請確認寫信連結。';
+  return '儲存失敗，請確認連線後重試。';
+}
+function lockForm(locked){
+  saving=locked;for(const el of $('form').elements)el.disabled=locked;
+}
+$('form').onsubmit=async e=>{
+  e.preventDefault();if(saving||!writable())return;
+  const text=$('message').value.trim();if(!text){$('draftStatus').textContent='先寫下一句話吧。';$('message').focus();return;}
+  const id=editId||crypto.randomUUID(),key=draftKey();
+  const data={text,date:$('date').value,style:$('style').value,photo,revision:editRevision+1};
+  saveDraft();lockForm(true);$('draftStatus').textContent=cloud?'正在同步到雲端…':'正在儲存…';
+  try{
+    await mutate(id,editRevision,data);
+    try{localStorage.removeItem(key);remember('love.paper',data.style);}catch{}
+    $('compose').close();
+    // A committed transaction can finish before the collection listener delivers this revision.
+    pendingCard=id;pendingRevision=data.revision;render();
+  }catch(err){$('draftStatus').textContent=errorText(err);}
+  finally{lockForm(false);}
+};
+let deleteTarget;
+$('del').onclick=()=>{
+  if(!writable())return;const c=activeCard();deleteTarget={id:c.id,revision:c.revision};
+  $('deleteStatus').textContent='';showDialog('confirmDelete');
+};
+$('doDelete').onclick=async()=>{
+  if(!writable()||!deleteTarget)return;$('doDelete').disabled=true;
+  try{await mutate(deleteTarget.id,deleteTarget.revision,null);$('confirmDelete').close();$('reader').close();}
+  catch(err){$('deleteStatus').textContent=errorText(err);}
+  finally{$('doDelete').disabled=false;}
+};
+function watchBoard(){
+  if(unsubscribe)unsubscribe();
+  syncing=true;
+  unsubscribe=api.onSnapshot(cardCollection(),{includeMetadataChanges:true},snapshot=>{
+    syncing=snapshot.metadata.fromCache||snapshot.metadata.hasPendingWrites;
+    cards=sorted(snapshot.docs.map(d=>({...d.data(),id:d.id})));
+    ready=true;
+    status(syncing?'等待同步':'已連上雲端',syncing?'正在確認雲端資料。':'');
+    render();
+  },()=>{
+    ready=false;syncing=false;cards=[];status('無法讀取','請確認專屬連結、網路及 Firebase 權限設定，再重新整理。');render();
+  });
+}
+async function startCloud(){
+  const root='https://www.gstatic.com/firebasejs/11.10.0/';
+  const [appLib,authLib,storeLib]=await Promise.all(['firebase-app.js','firebase-auth.js','firebase-firestore.js'].map(name=>import(root+name)));
+  const app=appLib.initializeApp(firebaseConfig);db=storeLib.getFirestore(app);api=storeLib;
+  if(viewer){
+    if(!keyPattern.test(board))throw Error('請用寫信者分享的完整閱讀連結。');
+    cloudBoard=true;watchBoard();return;
+  }
+  const auth=authLib.getAuth(app);await auth.authStateReady();
+  uid=(auth.currentUser||(await authLib.signInAnonymously(auth)).user).uid;
+  const entry=pref(accessKey,null);
+  if(!fragment.has('board')&&!fragment.has('write')&&entry){board=entry.board;writerKey=entry.writerKey;}
+  if(!board && !writerKey && !fragment.has('board')&&!fragment.has('write')){
+    board=crypto.randomUUID();writerKey=crypto.randomUUID();
+    remember(accessKey,{board,writerKey,pending:true});
+    waitingNewBoard=true;
+  }else{
+    if(!keyPattern.test(board)||!keyPattern.test(writerKey))throw Error('寫信連結不完整，請重新開啟。');
+    const grant=api.doc(db,'boards',board,'writers',uid);
+    // A recovered private writer link can authorize a new browser without a password.
+    let verified=false;
+    try{
+      const metadata=await api.getDocFromServer(api.doc(db,'boards',board));
+      verified=metadata.exists()&&metadata.data().writerKey===writerKey;
+    }catch(err){if(err.code!=='permission-denied')throw err;}
+    if(!verified && entry?.pending && entry.board===board && entry.writerKey===writerKey && !fragment.has('write')){
+      waitingNewBoard=true;
+    }else if(!verified){
+      const existing=await api.getDocFromServer(grant);
+      if(existing.exists())throw Error('寫信連結無效。');
+      await api.setDoc(grant,{key:writerKey});
+    }
+    if(!waitingNewBoard)remember(accessKey,{board,writerKey,pending:false});
+  }
+  if(waitingNewBoard){
+    ready=true;status('雲端已就緒','寫下第一封信後，就可以分享給媽媽。');render();
+  }else{cloudBoard=true;watchBoard();}
+}
+async function init(){
+  try{
+    if(cloud){status('連線中');await startCloud();return;}
+    if(!localTrial)throw Error('此網站尚未連上 Firebase，請向寫信者確認網址。');
+    cards=loadLocal();ready=true;
+    status('本機試用',viewer?'此為本機閱讀預覽。':'試讀信和新卡片都只保存在這台裝置。');render();
+  }catch(err){
+    ready=false;
+    const hint=/^(請用|寫信連結|此網站)/.test(err.message)?err.message:
+      cloud?'請檢查網路、寫信連結及 Firebase 設定，再重新整理。':'請允許瀏覽器使用本機儲存空間，確認資料後再試。';
+    status('尚未就緒',hint);render();
+  }
+}
+window.addEventListener('storage',e=>{
+  if(!cloud && ready && e.key===LOCAL){try{cards=loadLocal();render();}catch{status('本機資料異常','請重新整理後再試。');}}
+});
+window.addEventListener('offline',()=>{if(cloud){syncing=true;status('目前離線','連線後會繼續同步。');render();}});
+window.addEventListener('online',()=>{if(cloud&&cloudBoard)watchBoard();});
+// Opening another link on the same page must also switch its board and role.
+window.addEventListener('hashchange',()=>location.reload());
+init();
+</script></body></html>

@@ -1,0 +1,49 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() {
+      return request.auth != null;
+    }
+    function uuid(value) {
+      return value is string && value.matches('[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}');
+    }
+    function boardPath(board) {
+      return /databases/$(database)/documents/boards/$(board);
+    }
+    function canWrite(board) {
+      return signedIn() && (get(boardPath(board)).data.owner == request.auth.uid
+        || exists(/databases/$(database)/documents/boards/$(board)/writers/$(request.auth.uid)));
+    }
+    function validCard() {
+      let card = request.resource.data;
+      return card.keys().hasAll(['date', 'text', 'style', 'photo', 'revision'])
+        && card.keys().hasOnly(['date', 'text', 'style', 'photo', 'revision'])
+        && card.date is string && card.date.matches('[0-9]{4}-[0-9]{2}-[0-9]{2}')
+        && card.text is string && card.text.size() > 0 && card.text.size() <= 4000
+        && card.style in ['white', 'polaroid', 'pink', 'yellow', 'sky']
+        && card.photo is string && card.photo.size() <= 600000
+        && card.revision is int;
+    }
+    match /boards/{board} {
+      allow create: if signedIn() && uuid(board)
+        && request.resource.data.keys().hasOnly(['owner', 'writerKey'])
+        && request.resource.data.owner == request.auth.uid
+        && uuid(request.resource.data.writerKey) && request.resource.data.writerKey != board;
+      allow get: if canWrite(board);
+      match /writers/{uid} {
+        allow create: if signedIn() && request.auth.uid == uid
+          && request.resource.data.keys().hasOnly(['key'])
+          && request.resource.data.key == get(boardPath(board)).data.writerKey;
+        allow get: if signedIn() && request.auth.uid == uid;
+      }
+      // The random board ID in the reader link grants read access to this board only.
+      match /love_cards/{card} {
+        allow read: if uuid(board) && exists(boardPath(board));
+        allow create: if canWrite(board) && uuid(card) && validCard() && request.resource.data.revision == 1;
+        allow update: if canWrite(board) && validCard()
+          && request.resource.data.revision == resource.data.revision + 1;
+        allow delete: if canWrite(board);
+      }
+    }
+  }
+}
